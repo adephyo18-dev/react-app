@@ -1,7 +1,15 @@
 import { NavLink } from 'react-router'
 import  './Header.css'
+import { useState } from 'react'
 
 export default function Header({ cartItems }) {
+
+    const [searchQuery, setSearchQuery] = useState('');
+
+    const searchHandler = (e) => {
+        setSearchQuery(e.target.value);
+        // Implement search functionality here
+    }
 
     let totalQuantity = 0;
     
@@ -22,9 +30,9 @@ export default function Header({ cartItems }) {
                 </div>
 
                 <div className="middle-section">
-                    <input className="search-bar" type="text" placeholder="Search" />
+                    <input className="search-bar" type="text" placeholder="Search"  onChange={searchHandler} />
 
-                    <button className="search-button">
+                    <button className="search-button" onClick={() => console.log(searchQuery)}>
                         <img className="search-icon" src="images/icons/search-icon.png" />
                     </button>
                 </div>
