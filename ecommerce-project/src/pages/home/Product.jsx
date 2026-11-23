@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { formatMoney } from '../../utils/money'
 
@@ -6,6 +6,16 @@ export function Product({ product, loadCart }) {
 
     const [quantity, setQuantity] = useState(1);
     const [addedToCart, setAddedToCart] = useState(false);
+
+    useEffect(() => {
+        if (!addedToCart) return;
+
+        const timeoutId = setTimeout(() => {
+            setAddedToCart(false);
+        }, 2000);
+
+        return () => clearTimeout(timeoutId);
+    }, [addedToCart]);
 
     const addToCart = async () => {
         await axios.post('/api/cart-items', {
@@ -60,14 +70,12 @@ export function Product({ product, loadCart }) {
             <div className="product-spacer"></div>
 
             <div className="added-to-cart" style={{ opacity: addedToCart ? '1' : '0' }}>
-                {addedToCart && setTimeout(() => {
-                    setAddedToCart(false);
-                }, 2000)}
                 <img src="images/icons/checkmark.png" />
                 Added
             </div>
 
             <button className="add-to-cart-button button-primary"
+                data-testid="add-to-cart-button"
                 onClick={addToCart}>
                 Add to Cart
             </button>
