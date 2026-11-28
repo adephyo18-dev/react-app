@@ -10,5 +10,10 @@ describe('formatMoney', () => {
         expect(formatMoney(0)).toBe('$0.00');
         expect(formatMoney(12345)).toBe('$123.45');
     });
+
+    it('Displays negative amounts correctly', () => {
+        expect(formatMoney(-1234)).toBe('-$12.34');
+        expect(formatMoney(-999)).toBe('-$9.99');
+    });
 });
 

@@ -60,6 +60,7 @@ export function Product({ product, loadCart }) {
 
             <div className="product-quantity-container">
                 <select value={quantity}
+                    data-testid="product-quantity-select"
                     onChange={selectQuantity}>
 
                     {[...Array(10).keys()].map(i => (
